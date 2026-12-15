@@ -103,6 +103,35 @@ describe("GET /api/productos", () => {
     expect(idsPagina2).toEqual([117, 118, 119]);
   });
 
+  it("lista productos activos aunque tengan stock 0", async () => {
+    const rutaProductos = path.join(directorioTemporal, "productos.json");
+    const productos = JSON.parse(
+      await readFile(rutaProductos, "utf8"),
+    ) as ProductoFila[];
+    const productosConStockCero = productos.map((producto) =>
+      producto.id === 12 ? { ...producto, stock: 0 } : producto,
+    );
+    await writeFile(
+      rutaProductos,
+      `${JSON.stringify(productosConStockCero, null, 2)}\n`,
+      "utf8",
+    );
+
+    const respuesta = await request(app).get(
+      "/api/productos?cooperativaId=1",
+    );
+
+    expect(respuesta.status).toBe(200);
+    expect(respuesta.body).toContainEqual({
+      id: 12,
+      cooperativaId: 1,
+      nombre: "Dulce de cayote",
+      descripcion: "Frasco artesanal 400g",
+      precio: 850,
+      stock: 0,
+    });
+  });
+
   it("devuelve 400 cuando falta cooperativaId (obligatorio)", async () => {
     const respuesta = await request(app).get("/api/productos?pagina=1");
 
