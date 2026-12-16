@@ -1,5 +1,6 @@
 import type { UsuarioAutenticado } from "../tipos/autenticacion";
 import {
+  CODIGOS_HTTP,
   ErrorDominio,
   type CrearPedidoBody,
   type EstadoPedido,
@@ -28,7 +29,10 @@ export async function confirmarPedido(
   datos: CrearPedidoBody,
 ): Promise<PedidoCreadoRespuesta> {
   if (usuario.rol !== "comprador") {
-    throw new ErrorDominio(403, "Solo un comprador puede confirmar pedidos");
+    throw new ErrorDominio(
+      CODIGOS_HTTP.prohibido,
+      "Solo un comprador puede confirmar pedidos",
+    );
   }
 
   return crearPedidoConStock(usuario.id, datos.cooperativaId, datos.items);
@@ -51,7 +55,10 @@ export async function listarPedidos(
   }
 
   if (usuario.cooperativaId === null) {
-    throw new ErrorDominio(403, "No tenés permiso para ver pedidos");
+    throw new ErrorDominio(
+      CODIGOS_HTTP.prohibido,
+      "No tenés permiso para ver pedidos",
+    );
   }
 
   return listarPedidosPorFiltro({ cooperativaId: usuario.cooperativaId, estado });
@@ -72,7 +79,7 @@ export async function obtenerPedidoPorId(
 ): Promise<PedidoDetalleRespuesta> {
   const pedido = await obtenerPedidoDetallePorId(pedidoId);
   if (!pedido) {
-    throw new ErrorDominio(404, "Pedido no encontrado");
+    throw new ErrorDominio(CODIGOS_HTTP.noEncontrado, "Pedido no encontrado");
   }
 
   const tienePermiso =
@@ -82,7 +89,10 @@ export async function obtenerPedidoPorId(
       pedido.cooperativaId === usuario.cooperativaId);
 
   if (!tienePermiso) {
-    throw new ErrorDominio(403, "No tenés permiso para ver este pedido");
+    throw new ErrorDominio(
+      CODIGOS_HTTP.prohibido,
+      "No tenés permiso para ver este pedido",
+    );
   }
 
   return pedido;
@@ -104,7 +114,7 @@ export async function cambiarEstadoPedido(
 ): Promise<EstadoPedidoActualizadoRespuesta> {
   if (usuario.rol !== "cooperativa" || usuario.cooperativaId === null) {
     throw new ErrorDominio(
-      403,
+      CODIGOS_HTTP.prohibido,
       "Solo la cooperativa del pedido puede cambiar su estado",
     );
   }

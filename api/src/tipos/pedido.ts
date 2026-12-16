@@ -109,6 +109,14 @@ export interface EstadoPedidoActualizadoRespuesta {
   actualizadoEn: string;
 }
 
+/** Códigos de estado HTTP usados por los errores de dominio de pedidos. */
+export const CODIGOS_HTTP = {
+  /** El usuario no tiene permiso para realizar la operación. */
+  prohibido: 403,
+  /** El recurso solicitado no existe. */
+  noEncontrado: 404,
+} as const;
+
 /** Error de dominio con código HTTP asociado para el middleware `manejarErrores`. */
 export class ErrorDominio extends Error {
   /** Código de estado HTTP correspondiente al error de dominio. */
