@@ -18,6 +18,7 @@ import {
   listarPedidosControlador,
   obtenerPedidoPorIdControlador,
 } from "../controladores/pedidoControlador";
+import { MENSAJES_ERROR_PEDIDO } from "../tipos/pedido";
 
 /** Enrutador de recursos bajo `/api/pedidos`. */
 export const pedidoRutas = Router();
@@ -25,7 +26,7 @@ export const pedidoRutas = Router();
 pedidoRutas.post(
   "/",
   autenticar,
-  requerirRol("comprador", "Solo un comprador puede confirmar pedidos"),
+  requerirRol("comprador", MENSAJES_ERROR_PEDIDO.soloComprador),
   validarRequest(validarCrearPedido),
   crearPedidoControlador,
 );
@@ -49,7 +50,7 @@ pedidoRutas.patch(
   autenticar,
   requerirRol(
     "cooperativa",
-    "Solo la cooperativa del pedido puede cambiar su estado",
+    MENSAJES_ERROR_PEDIDO.soloCooperativaDelPedido,
   ),
   validarParams(validarIdPedidoParam, "pedidoId"),
   validarRequest(validarActualizarEstadoPedido),

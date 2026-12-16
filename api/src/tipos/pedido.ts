@@ -117,6 +117,18 @@ export const CODIGOS_HTTP = {
   noEncontrado: 404,
 } as const;
 
+/**
+ * Mensajes de error compartidos por las capas de rutas, servicios y persistencia
+ * de pedidos, para que la redacción tenga una única fuente de verdad.
+ */
+export const MENSAJES_ERROR_PEDIDO = {
+  /** El endpoint `POST /api/pedidos` exige rol `comprador`. */
+  soloComprador: "Solo un comprador puede confirmar pedidos",
+  /** El endpoint `PATCH /api/pedidos/:id/estado` exige una cooperativa dueña del pedido. */
+  soloCooperativaDelPedido:
+    "Solo la cooperativa del pedido puede cambiar su estado",
+} as const;
+
 /** Error de dominio con código HTTP asociado para el middleware `manejarErrores`. */
 export class ErrorDominio extends Error {
   /** Código de estado HTTP correspondiente al error de dominio. */

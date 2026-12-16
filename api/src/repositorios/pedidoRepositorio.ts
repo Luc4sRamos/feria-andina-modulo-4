@@ -1,6 +1,7 @@
 import { ejecutarEnTransaccion } from "../config/baseDatos";
 import {
   ErrorDominio,
+  MENSAJES_ERROR_PEDIDO,
   esTransicionEstadoValida,
   type EstadoPedido,
   type EstadoPedidoActualizadoRespuesta,
@@ -248,7 +249,7 @@ export async function actualizarEstadoPedidoEnBd(
     if (pedido.cooperativa_id !== cooperativaId) {
       throw new ErrorDominio(
         403,
-        "Solo la cooperativa del pedido puede cambiar su estado",
+        MENSAJES_ERROR_PEDIDO.soloCooperativaDelPedido,
       );
     }
 
